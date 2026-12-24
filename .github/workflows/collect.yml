@@ -19,10 +19,16 @@ name: collect
 # Every record is stamped when it is observed, never when it was scheduled, so
 # a late window shifts the data's timestamps rather than misrepresenting them.
 
+# PAUSED TO ONE CHECK A DAY, 2026-12-24. Since 2026-10-25 the site answers this
+# collector with 403 on every path, while browsers load it. We do not disguise
+# the client to get round that. When a daily run goes green again, or the agency
+# grants access, restore the two windows:
+#    - cron: "3 * * * *"
+#    - cron: "33 * * * *"
+
 on:
   schedule:
-    - cron: "3 * * * *"
-    - cron: "33 * * * *"
+    - cron: "3 7 * * *"
   workflow_dispatch:
     inputs:
       polls:
@@ -57,10 +63,11 @@ jobs:
         run: |
           python -m downwind.collect \
             --data-dir data/raw \
-            --polls "${{ github.event.inputs.polls || '2' }}" \
+            --polls "${{ github.event.inputs.polls || '1' }}" \
             --interval "${{ github.event.inputs.interval || '900' }}"
 
       - name: Commit whatever was collected
+        if: always()
         run: |
           git config user.name  "downwind-collector"
           git config user.email "downwind-collector@users.noreply.github.com"

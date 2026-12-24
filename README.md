@@ -8,7 +8,9 @@ fails to say — continuously, so that the question *"how wrong is a
 single-station district number?"* can be answered with measurements rather than
 argument.
 
-> **Status: collecting. Nothing published.**
+> **Status: collection stopped on 25 October 2026. Nothing published.** The
+> network's site has refused this collector (HTTP 403) since then. The record
+> holds 60 days, 27 August to 25 October, and about 64,000 readings.
 > [`PREREGISTRATION.md`](PREREGISTRATION.md) requires 60 continuous days and
 > 150,000 station-hours before any figure appears, and those floors were fixed
 > before the data existed.

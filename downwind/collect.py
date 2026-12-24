@@ -347,8 +347,10 @@ def main(argv: list[str] | None = None) -> int:
         delay=args.delay,
     )
     print(json.dumps(records, indent=2, default=str))
-    # A partial poll is still a successful collection: the gaps are the data.
-    return 0
+    # A partial poll is still a successful collection: the gaps are the data. A
+    # run with no reading at all is not. From 2026-10-25 the site refused every
+    # request and this returned 0 for two months of empty files.
+    return 0 if any(r["records_written"]["readings"] for r in records) else 1
 
 
 if __name__ == "__main__":
